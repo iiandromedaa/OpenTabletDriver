@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -8,6 +9,7 @@ using System.Text.RegularExpressions;
 using System.Threading;
 using OpenTabletDriver.Devices.HidSharpBackend;
 using OpenTabletDriver.Interop;
+using OpenTabletDriver.Native.Linux.Evdev.Structs;
 using OpenTabletDriver.Plugin;
 using OpenTabletDriver.Plugin.Components;
 using OpenTabletDriver.Plugin.Devices;
@@ -190,7 +192,9 @@ namespace OpenTabletDriver
                 {
                     // Iterate through each device string, if one doesn't match then its the wrong configuration.
                     var input = device.GetDeviceString(matchQuery.Key);
+                    Console.WriteLine(input);
                     var pattern = matchQuery.Value;
+                    Console.WriteLine(pattern);
                     if (!Regex.IsMatch(input, pattern))
                         return false;
                 }

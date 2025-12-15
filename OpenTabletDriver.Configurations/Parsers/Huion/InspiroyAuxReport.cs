@@ -3,9 +3,9 @@ using OpenTabletDriver.Plugin.Tablet.Wheel;
 
 namespace OpenTabletDriver.Configurations.Parsers.UCLogic
 {
-    public struct InspiroyAuxReport : IAuxReport, IWheelButtonReport
+    public struct ProV3AuxReport : IAuxReport, IWheelButtonReport
     {
-        public InspiroyAuxReport(byte[] report)
+        public ProV3AuxReport(byte[] report)
         {
             Raw = report;
 
